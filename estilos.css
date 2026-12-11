@@ -1,0 +1,380 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  margin: 0;
+  padding: 16px;
+  background-color: #cbd5e1;
+  color: #1e293b;
+  line-height: 1.4;
+}
+
+/* Contenedor principal estilo ventana de escritorio */
+.ventana-escritorio {
+  max-width: 980px;
+  margin: 0 auto;
+  background-color: #f8fafc;
+  border: 1px solid #475569;
+  border-radius: 6px;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.2);
+  overflow: hidden;
+}
+
+/* Barra de título */
+.barra-titulo {
+  background-color: #1e3a5f;
+  color: #ffffff;
+  padding: 10px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.titulo-app {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.titulo-app h1 {
+  font-size: 1rem;
+  margin: 0;
+  font-weight: 600;
+}
+
+.controles-ventana {
+  display: flex;
+  gap: 14px;
+  font-size: 0.9rem;
+  user-select: none;
+  opacity: 0.85;
+}
+
+/* Menú principal */
+.menu-principal {
+  display: flex;
+  gap: 4px;
+  background-color: #f1f5f9;
+  border-bottom: 1px solid #cbd5e1;
+  padding: 4px 12px;
+  position: relative;
+}
+
+.menu-principal details {
+  position: relative;
+}
+
+.menu-principal summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.menu-principal summary::-webkit-details-marker {
+  display: none;
+}
+
+.menu-principal summary:hover,
+.menu-principal details[open] summary {
+  background-color: #e2e8f0;
+}
+
+.submenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 190px;
+  background-color: #ffffff;
+  border: 1px solid #94a3b8;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  padding: 4px;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+}
+
+.submenu button {
+  background: transparent;
+  color: #1e293b;
+  border: none;
+  text-align: left;
+  padding: 6px 10px;
+  border-radius: 3px;
+  font-size: 0.88rem;
+}
+
+.submenu button:hover {
+  background-color: #24598a;
+  color: #ffffff;
+}
+
+.submenu hr {
+  border: 0;
+  border-top: 1px solid #e2e8f0;
+  margin: 4px 0;
+}
+
+/* Barra de herramientas */
+.barra-herramientas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 16px;
+  background-color: #e2e8f0;
+  border-bottom: 1px solid #cbd5e1;
+}
+
+/* Área de trabajo */
+.area-trabajo {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.panel-formulario,
+.panel-tabla {
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 16px;
+}
+
+h2 {
+  font-size: 1.15rem;
+  margin: 0 0 12px 0;
+  color: #1e3a5f;
+}
+
+/* Formulario en Grid */
+.grid-campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.campo-completo {
+  grid-column: 1 / -1;
+}
+
+label,
+.etiqueta-grupo,
+legend {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #334155;
+}
+
+input[type="text"],
+input[type="number"],
+select,
+textarea {
+  font: inherit;
+  padding: 8px 10px;
+  border: 1px solid #64748b;
+  border-radius: 5px;
+  background-color: #ffffff;
+  color: #0f172a;
+  width: 100%;
+}
+
+fieldset.grupo-radio {
+  border: 1px solid #94a3b8;
+  border-radius: 5px;
+  padding: 6px 10px;
+  margin: 0;
+}
+
+.opciones-radio {
+  display: flex;
+  gap: 16px;
+  padding-top: 2px;
+}
+
+.control-inline {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.checkbox-box {
+  border: 1px solid #64748b;
+  border-radius: 5px;
+  padding: 8px 10px;
+  background-color: #f8fafc;
+}
+
+.acciones-formulario {
+  margin-top: 14px;
+  display: flex;
+  gap: 10px;
+}
+
+/* Botones y estados */
+button {
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 7px 14px;
+  border: 1px solid #1d4ed8;
+  border-radius: 5px;
+  cursor: pointer;
+  background-color: #24598a;
+  color: #ffffff;
+  transition: background-color 0.15s ease;
+}
+
+button:hover:not(:disabled) {
+  background-color: #173d60;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button.btn-secundario {
+  background-color: #f1f5f9;
+  color: #1e293b;
+  border-color: #64748b;
+}
+
+button.btn-secundario:hover:not(:disabled) {
+  background-color: #cbd5e1;
+}
+
+/* Indicador de foco accesible (3.3.5) */
+:focus-visible {
+  outline: 3px solid #b45309;
+  outline-offset: 2px;
+}
+
+/* Barra de estado / mensajes */
+.barra-estado {
+  padding: 10px 14px;
+  border-radius: 5px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  background-color: #e2e8f0;
+  border-left: 5px solid #475569;
+  color: #1e293b;
+}
+
+.barra-estado.exito {
+  background-color: #dcfce7;
+  border-left-color: #15803d;
+  color: #14532d;
+}
+
+.barra-estado.error {
+  background-color: #fee2e2;
+  border-left-color: #b91c1c;
+  color: #7f1d1d;
+}
+
+/* Tabla de registros */
+.cabecera-tabla {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.cabecera-tabla h2 {
+  margin: 0;
+}
+
+.badge {
+  background-color: #e2e8f0;
+  color: #1e3a5f;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.contenedor-tabla {
+  overflow-x: auto;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+thead {
+  background-color: #1e3a5f;
+  color: #ffffff;
+}
+
+th, td {
+  padding: 9px 12px;
+  border-bottom: 1px solid #cbd5e1;
+}
+
+tbody tr {
+  cursor: pointer;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+tbody tr:hover {
+  background-color: #e0f2fe;
+}
+
+tbody tr.seleccionada {
+  background-color: #bae6fd;
+  outline: 2px solid #0284c7;
+  outline-offset: -2px;
+}
+
+/* Diálogos modales */
+dialog {
+  border: 1px solid #64748b;
+  border-radius: 8px;
+  padding: 22px;
+  max-width: 420px;
+  width: 90%;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+  color: #1e293b;
+}
+
+dialog::backdrop {
+  background: rgba(15, 23, 42, 0.5);
+}
+
+.dialogo-botones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 6px;
+  }
+  .barra-herramientas button {
+    flex: 1 1 auto;
+  }
+}

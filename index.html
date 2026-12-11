@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestión de Inventario - Estilo Escritorio</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="ventana-escritorio" role="application" aria-label="Sistema de Gestión de Productos">
+    <!-- Barra de título estilo escritorio -->
+    <header class="barra-titulo">
+      <div class="titulo-app">
+        <span class="icono-app" aria-hidden="true">📦</span>
+        <h1>Gestión de productos</h1>
+      </div>
+      <div class="controles-ventana" aria-hidden="true">
+        <span title="Minimizar">—</span>
+        <span title="Maximizar">□</span>
+        <span title="Cerrar">✕</span>
+      </div>
+    </header>
+
+    <!-- Menú principal desplegable (3.3.4 & Etapa 2) -->
+    <nav class="menu-principal" aria-label="Menú principal">
+      <details>
+        <summary>Archivo</summary>
+        <div class="submenu">
+          <button type="button" data-accion="nuevo">Nuevo producto</button>
+          <button type="button" data-accion="guardar">Guardar producto</button>
+          <hr>
+          <button type="button" data-accion="limpiar">Limpiar formulario</button>
+        </div>
+      </details>
+      <details>
+        <summary>Edición</summary>
+        <div class="submenu">
+          <button type="button" data-accion="editar">Editar seleccionado</button>
+          <button type="button" data-accion="eliminar">Eliminar seleccionado</button>
+        </div>
+      </details>
+      <details>
+        <summary>Ayuda</summary>
+        <div class="submenu">
+          <button type="button" data-accion="ayuda">Manual rápido / Acerca de</button>
+        </div>
+      </details>
+    </nav>
+
+    <!-- Barra de herramientas (3.3.4 & Etapa 2) -->
+    <div class="barra-herramientas" role="toolbar" aria-label="Accesos rápidos">
+      <button type="button" data-accion="nuevo">+ Nuevo</button>
+      <button type="button" data-accion="guardar">Guardar</button>
+      <button type="button" data-accion="editar" id="btn-editar" disabled>Editar</button>
+      <button type="button" data-accion="eliminar" id="btn-eliminar" disabled>Eliminar</button>
+      <button type="button" data-accion="limpiar" id="btn-limpiar">Limpiar</button>
+      <button type="button" data-accion="ayuda" class="btn-secundario">Ayuda</button>
+    </div>
+
+    <!-- Área de trabajo principal -->
+    <main class="area-trabajo">
+      <section class="panel-formulario" aria-labelledby="titulo-form">
+        <h2 id="titulo-form">Registro de producto</h2>
+        
+        <form id="producto" novalidate>
+          <div class="grid-campos">
+            <div class="campo">
+              <label for="codigo">Código *</label>
+              <input type="text" id="codigo" name="codigo" placeholder="Ej. PRD-001" required>
+            </div>
+
+            <div class="campo">
+              <label for="nombre">Nombre del producto *</label>
+              <input type="text" id="nombre" name="nombre" placeholder="Ej. Teclado USB" required>
+            </div>
+
+            <div class="campo">
+              <label for="categoria">Categoría *</label>
+              <select id="categoria" name="categoria" required>
+                <option value="">Seleccione...</option>
+                <option value="Accesorios">Accesorios</option>
+                <option value="Periféricos">Periféricos</option>
+                <option value="Almacenamiento">Almacenamiento</option>
+                <option value="Redes">Redes</option>
+                <option value="Software">Software</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="precio">Precio ($) *</label>
+              <input type="number" id="precio" name="precio" min="1" step="any" placeholder="Ej. 45000" required>
+            </div>
+
+            <div class="campo">
+              <label for="cantidad">Cantidad en stock *</label>
+              <input type="number" id="cantidad" name="cantidad" min="0" step="1" placeholder="Ej. 10" required>
+            </div>
+
+            <div class="campo">
+              <span class="etiqueta-grupo">Estado</span>
+              <label class="control-inline checkbox-box">
+                <input type="checkbox" id="activo" name="activo" checked>
+                Activo
+              </label>
+            </div>
+
+            <fieldset class="campo grupo-radio">
+              <legend>Tipo de producto *</legend>
+              <div class="opciones-radio">
+                <label class="control-inline">
+                  <input type="radio" name="tipo" value="Físico" required> Físico
+                </label>
+                <label class="control-inline">
+                  <input type="radio" name="tipo" value="Digital"> Digital
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="campo campo-completo">
+              <label for="detalle">Descripción</label>
+              <textarea id="detalle" name="detalle" rows="2" placeholder="Especificaciones técnicas u observaciones..."></textarea>
+            </div>
+          </div>
+
+          <div class="acciones-formulario">
+            <button type="submit" id="btn-submit">Guardar producto</button>
+            <button type="button" id="btn-cancelar-edicion" class="btn-secundario" hidden>Cancelar edición</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Zona de mensajes de estado (3.3.6 & Etapa 1) -->
+      <div id="estado" role="status" aria-live="polite" class="barra-estado">
+        Listo. Complete el formulario o seleccione un registro de la tabla.
+      </div>
+
+      <!-- Tabla de registros (Etapa 2 & 3) -->
+      <section class="panel-tabla" aria-labelledby="titulo-tabla">
+        <div class="cabecera-tabla">
+          <h2 id="titulo-tabla">Inventario registrado</h2>
+          <span id="contador-registros" class="badge">0 productos</span>
+        </div>
+        
+        <div class="contenedor-tabla">
+          <table id="tabla-productos">
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Nombre</th>
+                <th>Categoría</th>
+                <th>Tipo</th>
+                <th>Precio</th>
+                <th>Cantidad</th>
+                <th>Estado</th>
+                <th>Descripción</th>
+              </tr>
+            </thead>
+            <tbody id="cuerpo-tabla">
+              <!-- Filas generadas dinámicamente por JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Cuadro de diálogo modal (3.3.3 - Ubicado fuera del formulario principal) -->
+  <dialog id="confirmacion" aria-labelledby="dialogo-titulo">
+    <h2 id="dialogo-titulo">Confirmar acción</h2>
+    <p id="dialogo-mensaje">¿Está seguro de realizar esta acción?</p>
+    <form method="dialog" class="dialogo-botones">
+      <button type="submit" value="cancelar" class="btn-secundario">Cancelar</button>
+      <button type="submit" value="confirmar" id="dialogo-btn-confirmar">Confirmar</button>
+    </form>
+  </dialog>
+
+  <!-- Diálogo de Ayuda -->
+  <dialog id="dialogo-ayuda" aria-labelledby="ayuda-titulo">
+    <h2 id="ayuda-titulo">Acerca de Gestión de Productos v1.0</h2>
+    <p><strong>Proyecto Formativo:</strong> Análisis y Desarrollo de Software (SENA).</p>
+    <ul>
+      <li>Use <strong>Tab</strong> para desplazarse entre controles y <strong>Enter / Espacio</strong> para activar botones.</li>
+      <li>Haga clic en cualquier fila de la tabla para seleccionarla y habilitar <strong>Editar</strong> o <strong>Eliminar</strong>.</li>
+      <li>Presione <strong>Escape</strong> para cerrar ventanas emergentes sin perder cambios.</li>
+    </ul>
+    <form method="dialog" class="dialogo-botones">
+      <button type="submit" value="cerrar">Entendido</button>
+    </form>
+  </dialog>
+</body>
+</html>
